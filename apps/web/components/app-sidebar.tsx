@@ -143,7 +143,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const navMainWithProjects = [
     {
       title: "Projects",
-      url: "/projects",
+      url: "/dashboard/projects",
       icon: SquareTerminal,
       isActive: true,
       items: loading
@@ -165,7 +165,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             : [
                 {
                   title: "No projects yet",
-                  url: "/projects",
+                  url: "/dashboard/projects",
                 },
               ],
     },

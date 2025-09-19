@@ -9,16 +9,18 @@ import {
   CardTitle,
 } from "@workspace/ui/components/card";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export default function ProjectsPage() {
   return (
-    <main className="container mx-auto py-12">
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold tracking-tight">Projects</h1>
-        <p className="text-muted-foreground mt-2">
-          Manage your projects and create new ones.
-        </p>
+    <>
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-4xl font-bold tracking-tight">Projects</h1>
+          <p className="text-muted-foreground mt-2">
+            Manage your projects and create new ones.
+          </p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -52,6 +54,6 @@ export default function ProjectsPage() {
           </Card>
         </div>
       </div>
-    </main>
+    </>
   );
 }

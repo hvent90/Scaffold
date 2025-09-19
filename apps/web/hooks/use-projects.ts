@@ -43,7 +43,7 @@ export function useProjects(): UseProjectsReturn {
         // Map database projects to sidebar format
         const projectItems: ProjectItem[] = data.map((project) => ({
           title: project.name,
-          url: `/projects?project=${project.id}`,
+          url: `/dashboard/projects/${project.id}`,
         }));
 
         setProjects(projectItems);

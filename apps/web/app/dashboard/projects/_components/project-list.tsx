@@ -6,6 +6,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@workspace/ui/components/card";
+import { Button } from "@workspace/ui/components/button";
+import Link from "next/link";
 
 export async function ProjectList() {
   const projects = await prisma.project.findMany({
@@ -37,6 +39,13 @@ export async function ProjectList() {
               Created {new Date(project.createdAt).toLocaleDateString()}
             </CardDescription>
           </CardHeader>
+          <CardContent>
+            <Link href={`/dashboard/projects/${project.id}`}>
+              <Button variant="outline" size="sm">
+                View Details
+              </Button>
+            </Link>
+          </CardContent>
         </Card>
       ))}
     </div>
