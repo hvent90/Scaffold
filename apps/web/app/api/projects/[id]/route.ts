@@ -2,17 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@workspace/database/client";
 import { createProjectSchema } from "@workspace/database/schemas";
 
-interface RouteParams {
-  params: {
-    id: string;
-  };
-}
-
-export async function GET(request: NextRequest, { params }: RouteParams) {
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
   try {
+    const { id } = await params;
     const project = await prisma.project.findUnique({
       where: {
-        id: params.id,
+        id,
       },
     });
 
@@ -30,8 +28,12 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
   }
 }
 
-export async function PUT(request: NextRequest, { params }: RouteParams) {
+export async function PUT(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
   try {
+    const { id } = await params;
     const body = await request.json();
     const validation = createProjectSchema.safeParse(body);
 
@@ -44,7 +46,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
 
     const project = await prisma.project.findUnique({
       where: {
-        id: params.id,
+        id,
       },
     });
 
@@ -54,7 +56,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
 
     const updatedProject = await prisma.project.update({
       where: {
-        id: params.id,
+        id,
       },
       data: validation.data,
     });
@@ -69,11 +71,15 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
   }
 }
 
-export async function DELETE(request: NextRequest, { params }: RouteParams) {
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
   try {
+    const { id } = await params;
     const project = await prisma.project.findUnique({
       where: {
-        id: params.id,
+        id,
       },
     });
 
@@ -83,7 +89,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
 
     await prisma.project.delete({
       where: {
-        id: params.id,
+        id,
       },
     });
 

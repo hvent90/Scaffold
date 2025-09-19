@@ -3,15 +3,24 @@ import { notFound } from "next/navigation";
 import { ProjectDetail } from "./_components/project-detail";
 
 interface ProjectPageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { id } = await params;
   const project = await prisma.project.findUnique({
     where: {
-      id: params.id,
+      id,
+    },
+    include: {
+      tasks: {
+        include: {
+          dependencies: { include: { dependsOn: true } },
+        },
+        orderBy: { createdAt: "desc" },
+      },
     },
   });
 
@@ -19,5 +28,5 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound();
   }
 
-  return <ProjectDetail project={project} />;
+  return <ProjectDetail project={project} initialTasks={project.tasks} />;
 }
