@@ -85,10 +85,6 @@ export function CreateProjectForm() {
               <FormControl>
                 <div className="flex gap-2">
                   <Input placeholder="Enter project path..." {...field} />
-                  {/* TODO: Implement folder selection dialog */}
-                  <Button type="button" variant="outline">
-                    Browse
-                  </Button>
                 </div>
               </FormControl>
               <FormDescription>
